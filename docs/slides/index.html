@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto-Gifter: five slides</title>
+  <link rel="stylesheet" href="reveal/reset.css">
+  <link rel="stylesheet" href="reveal/reveal.css">
+  <style>
+    /* Same fonts and night-to-morning palette as the promo page (../styles.css is not loaded, so the page is untouched). */
+    @font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2"); font-weight: 500 800; }
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-700.woff2") format("woff2"); font-weight: 700; }
+    :root {
+      --night: #1c1f4a; --dusk: #2e3478; --first-light: #4f62b2; --morning: #8fd3ff; --morning-2: #c9ecff;
+      --lamp: #ffb627; --sash: #3d4291; --sill: #565cb4; --white: #ffffff; --soft: #d6d9ff;
+    }
+    html, body { background: var(--night); }
+    .reveal { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-size: 30px; color: var(--white); }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section { height: 100%; }
+    .reveal h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 64px; line-height: 1; letter-spacing: -0.03em; margin: 0 0 28px; }
+    .reveal .kick { font-weight: 700; color: var(--lamp); font-size: 26px; margin: 0 0 8px; }
+    .reveal p, .reveal li { line-height: 1.35; }
+    .reveal ul { margin: 0; padding-left: 1.1em; }
+    .reveal li { margin: 0 0 14px; }
+    .reveal strong { color: var(--lamp); }
+    .reveal code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.82em; background: rgba(255,255,255,0.12); padding: 0.05em 0.3em; border-radius: 4px; }
+    .reveal .src { position: absolute; left: 0; right: 0; bottom: 0; font-size: 19px; color: var(--soft); }
+    .reveal a { color: var(--morning); }
+    .reveal ::selection { background: var(--lamp); color: var(--night); }
+    .reveal .controls { color: var(--lamp); }
+    .reveal .progress { color: var(--lamp); }
+
+    /* the page's window frame: a painted sash and a sill */
+    .win { background: var(--sash); padding: 10px; border-radius: 6px; position: relative; display: inline-block; box-shadow: 0 18px 36px -14px rgba(5,6,25,0.7); }
+    .win::after { content: ""; position: absolute; left: -10px; right: -10px; bottom: -14px; height: 10px; border-radius: 3px; background: var(--sill); }
+    .win img { display: block; image-rendering: pixelated; margin: 0; max-width: none; }
+
+    /* slide 1 */
+    .who { font-size: 40px; max-width: 30ch; }
+    .who li { margin-bottom: 22px; }
+    .name { position: absolute; left: 0; bottom: 40px; font-size: 26px; color: var(--soft); }
+    .name b { color: var(--white); font-family: "Bricolage Grotesque", sans-serif; font-size: 34px; }
+
+    /* slide 2 */
+    .demo { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px 34px; align-items: start; }
+    .demo .cap { font-size: 22px; color: var(--soft); margin: 18px 0 0; }
+    .demo .cap b { color: var(--white); }
+    .stack { display: grid; gap: 22px; }
+    .zoom { position: relative; width: 264px; height: 121px; overflow: hidden; }
+    .zoom img { position: absolute; max-width: none; }
+
+    /* slide 3 */
+    .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 10px; }
+    .card { background: var(--sash); border-radius: 6px; padding: 18px 20px; font-size: 24px; min-height: 250px; }
+    .card h3 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 34px; margin: 0 0 10px; text-transform: none; }
+    .card.red h3 { color: #ff8a7a; }
+    .card.green h3 { color: #8ff0a4; }
+    .rule { font-size: 30px; margin: 0 0 18px; }
+    .fix { display: block; margin-top: 10px; font-size: 20px; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1. For whom, and why -->
+    <section data-background-color="#1c1f4a">
+      <p class="kick">For whom, and why</p>
+      <h2>For Stardew Valley players who befriend the villagers</h2>
+      <ul class="who">
+        <li>Giving gifts is a daily, repetitive chore.</li>
+        <li>It is easy to forget who loves what.</li>
+        <li><strong>Auto-Gifter</strong> plans tomorrow's gifts tonight, and hands them over when you walk past.</li>
+      </ul>
+      <p class="name"><b>Tóth Tamara</b> · Auto-Gifter, a SMAPI mod</p>
+      <aside class="notes">Who it is for and the problem: gifting every day is repetitive, and remembering every villager's favorite is hard.</aside>
+    </section>
+
+    <!-- 2. The demo, from a real run -->
+    <section data-background-color="#232760">
+      <p class="kick">The demo, from a real run</p>
+      <h2>Plan in the evening, walk past the next day</h2>
+      <div class="demo">
+        <div class="stack">
+          <div class="win"><img src="img/03-plan-tab.png" alt="Plan tab: [x] Abigail -> Amethyst, [x] Haley -> Coconut" style="width: 452px;"></div>
+          <div class="win"><img src="img/04-plan-abigail-off.png" alt="Plan tab after one click: [ ] Abigail -> Amethyst" style="width: 452px;"></div>
+        </div>
+        <div>
+          <div class="win"><img src="img/07-hud-message.png" alt="In game: the message Gave Coconut to Haley." style="width: 560px;"></div>
+          <p class="cap"><b>"Gave Coconut to Haley."</b> No button pressed.</p>
+          <div class="stack" style="grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px;">
+            <div class="win"><div class="zoom"><img src="img/01-chest-evening.png" alt="Marked chest before: 10 Coconuts" style="width: 2111px; left: -572px; top: -187px;"></div></div>
+            <div class="win"><div class="zoom"><img src="img/08-chest-morning.png" alt="Marked chest after: 9 Coconuts" style="width: 1256px; left: -154px; top: -187px;"></div></div>
+          </div>
+          <p class="cap">Chest: <b>10 → 9 Coconuts</b></p>
+        </div>
+      </div>
+      <p class="src">Real gameplay captures from HW10 (<code>video/captures/cropped</code>): 01, 03, 04, 07, 08. Video: on the promo page.</p>
+      <aside class="notes">All screens are from a real run. Evening: the Plan tab, Abigail switched off. Next day: walking past Haley, the message, and one Coconut fewer.</aside>
+    </section>
+
+    <!-- 3. Why it works -->
+    <section data-background-color="#2e3478">
+      <p class="kick">Why it works</p>
+      <h2>A test from the game's rule, not from my code</h2>
+      <p class="rule">Stardew Valley Wiki: <strong>"one gift per day, up to two gifts per week"</strong></p>
+      <div class="steps3">
+        <div class="card">
+          <h3>Test</h3>
+          <code>CannotGiveGift_WhenDailyLimitAlreadyUsed</code><br>
+          <code>giftsToday: 1</code> → no gift
+          <span class="fix"><code>GiftLimitPolicyTests.cs:14</code></span>
+        </div>
+        <div class="card red">
+          <h3>Red</h3>
+          1 failed, 13 passed, 14 total: the code only checked the weekly limit.
+          <span class="fix"><code>hw5/red-run.txt</code></span>
+        </div>
+        <div class="card green">
+          <h3>One line → green</h3>
+          <code>GiftLimitPolicy.cs:21</code><br><code>giftsToday &lt; 1 &amp;&amp; giftsThisWeek &lt; WeeklyFriendshipGiftCap</code><br>14/14 passed.
+          <span class="fix"><code>hw5/green-run.txt</code> · commit <code>d71ed25</code></span>
+        </div>
+      </div>
+      <p class="src">Expected values and the quote: <code>hw5/expected-value-source.md</code> (Stardew Valley Wiki, Friendship page, accessed 2026-10-11).</p>
+      <aside class="notes">The expected value came from the wiki before running anything. The test was red, one line fixed it, and the test itself never changed.</aside>
+    </section>
+
+    <!-- 4. What I learned -->
+    <section data-background-color="#4f62b2">
+      <p class="kick">What I learned</p>
+      <h2>The unit tests were green. The game still lost items.</h2>
+      <ul>
+        <li>HW7, in the game: walking past a villager I had <strong>not met yet</strong>, the game's <code>receiveGift</code> threw an error.</li>
+        <li>The mod had already taken the item, and retried about once a second: <strong>one more item lost each time</strong> (the log shows at least two failures).</li>
+        <li>Unit tests only cover the game-independent <code>Core/</code> code, so they could not see it.</li>
+        <li>Fix, commit <code>b225f08</code>: give first, remove after; villagers not met yet are skipped.</li>
+      </ul>
+      <p class="src">Source: <code>reviews/10-in-game-results.md</code> (D2) · "about once a second": the throttled check in the <code>proximity-delivery</code> spec.</p>
+      <aside class="notes">Green tests are not the whole story: this only showed up in the real game. Lesson: also test in the game, and never take an item before the game has accepted it.</aside>
+    </section>
+
+    <!-- 5. What's next -->
+    <section data-background-color="#8fd3ff" style="color: #1c1f4a;">
+      <p class="kick" style="color: #1c1f4a;">What's next</p>
+      <h2>Three known gaps</h2>
+      <ul>
+        <li><strong style="color:#1c1f4a">Blocklist timing:</strong> a change only counts from the next plan; re-check it at delivery.</li>
+        <li><strong style="color:#1c1f4a">Marked chest:</strong> picking it up and placing it again resets its color, so it is no longer marked.</li>
+        <li><strong style="color:#1c1f4a">Seasonal preference:</strong> prefer items that are in season.</li>
+      </ul>
+      <p class="src" style="color:#313670;">Sources: <code>PRODUCT.md</code> (Capabilities and Constraints) · the warning text in <code>ModMainMenu.cs</code> · README section 3, "Not this term".</p>
+      <aside class="notes">Next steps, in order: make blocklist changes count at once, keep the chest mark when it is moved, then seasonal preference.</aside>
+    </section>
+
+    <!-- Closing -->
+    <section data-background-color="#c9ecff" style="color: #1c1f4a;">
+      <h2 style="font-size: 80px;">Auto-Gifter v0.1.0</h2>
+      <p style="font-size: 34px;">Promo page: <a href="https://esst-prog2.github.io/stardew-auto-gifter/" style="color:#1c1f4a">esst-prog2.github.io/stardew-auto-gifter</a></p>
+      <p style="font-size: 34px;">Repository: <a href="https://github.com/esst-prog2/stardew-auto-gifter" style="color:#1c1f4a">github.com/esst-prog2/stardew-auto-gifter</a></p>
+      <aside class="notes">Links to try it and to the code.</aside>
+    </section>
+
+  </div>
+</div>
+<script src="reveal/reveal.js"></script>
+<script src="reveal/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    width: 1280,
+    height: 720,
+    margin: 0.06,
+    transition: "fade",
+    plugins: [RevealNotes]
+  });
+</script>
+</body>
+</html>
